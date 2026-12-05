@@ -6,11 +6,14 @@
     "skills/architecture-decision-records",
     "skills/best-practices-research",
     "skills/break-ui",
+    "skills/catch-up",
     "skills/codebase-design",
     "skills/codebase-onboarding",
     "skills/commit-msg",
     "skills/council",
     "skills/council-code-review",
+    "skills/create-formal-verification-skill",
+    "skills/create-verification-skill",
     "skills/deep-research",
     "skills/diagnosing-bugs",
     "skills/document",
@@ -32,7 +35,9 @@
     "skills/research",
     "skills/retro",
     "skills/show-me",
+    "skills/show-me-your-work",
     "skills/simplify-this",
+    "skills/statechart",
     "skills/svg-diagrams",
     "skills/tdd",
     "skills/teach",
@@ -137,6 +142,19 @@
       "research",
       "handoff",
       "plain-ask"
+    ],
+    "catch-up": [
+      "mermaid-diagrams",
+      "svg-diagrams"
+    ],
+    "show-me-your-work": [
+      "remove-slop"
+    ],
+    "create-formal-verification-skill": [
+      "statechart"
+    ],
+    "statechart": [
+      "mermaid-diagrams"
     ]
   },
   "packCommit": "6257e8e0177fcf6fe64651b55504b6c70481f5b0"
