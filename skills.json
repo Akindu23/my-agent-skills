@@ -17,8 +17,6 @@
     "skills/document",
     "skills/domain-modeling",
     "skills/eli5",
-    "skills/explain-code",
-    "skills/frontend-design",
     "skills/grill-me",
     "skills/grill-with-docs",
     "skills/grilling",
@@ -81,10 +79,6 @@
     ],
     "eli5": [
       "simplify-this"
-    ],
-    "explain-code": [
-      "simplify-this",
-      "mermaid-diagrams"
     ],
     "grill-me": [
       "grilling"
