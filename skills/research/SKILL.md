@@ -17,7 +17,7 @@ Pin the question the agent must answer. Prefer one sharp question (or a tight cl
 
 ## 2. Dispatch a background Task
 
-Spin up one **Task** with `run_in_background: true` so research continues while the parent proceeds.
+Spin up one **Task** with `run_in_background: true` so research continues while the parent proceeds. Start it with a fresh context window, not a fork.
 
 Probe Task/Agent enums; route per [`../council/references/task-workflow.md`](../council/references/task-workflow.md).
 

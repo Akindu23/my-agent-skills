@@ -10,7 +10,7 @@ The user invoked `/teach`. Treat this as a stateful tutoring request: they inten
 
 ## Teaching Workspace
 
-Use a per-topic workspace under `docs/learning/<topic-slug>/`. Pick a short, lowercase, hyphenated ASCII slug from the topic, or ask when multiple topics could reasonably map to different slugs. Create folders lazily, only when writing the first artifact:
+Use a per-topic workspace under `docs/learning/<topic-slug>/`. Pick a short, lowercase, hyphenated ASCII slug from the topic, or ask when multiple topics could reasonably map to different slugs. Workspace paths resolve from the directory `/teach` was run in; only the `references/` links resolve from this skill's folder. Create folders lazily, only when writing the first artifact:
 
 ```text
 docs/learning/<topic-slug>/

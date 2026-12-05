@@ -45,11 +45,10 @@ Use when the project already uses ADR frontmatter:
 
 ```yaml
 ---
-status: accepted
 date: YYYY-MM-DD
 captured-via: architecture-decision-records
 deciders: [names or roles]
 ---
 ```
 
-Optional sections (`Status`, `Deciders`, `Considered Options`, etc.) - see [ADR-EXPANDED-SECTIONS.md](ADR-EXPANDED-SECTIONS.md).
+Optional sections (`Deciders`, `Considered Options`, etc.) - see [ADR-EXPANDED-SECTIONS.md](ADR-EXPANDED-SECTIONS.md).

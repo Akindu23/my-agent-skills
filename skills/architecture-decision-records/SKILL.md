@@ -42,18 +42,19 @@ Offer vs write, challenge-once, and implicit-detection criteria: [ADR-POLICY.md]
 1. **Pick target directory** - `docs/adr/` for system-wide; `src/<context>/docs/adr/` when `GLOSSARY-MAP.md` (or legacy `CONTEXT-MAP.md`) scopes the decision. See [ADR-POLICY.md](references/ADR-POLICY.md).
 2. **Initialize (first time only)** - if the directory is missing, ask consent; then create `README.md` with the index header per [ADR-INDEX.md](references/ADR-INDEX.md) and optional `template.md` from [ADR-TEMPLATE.md](references/ADR-TEMPLATE.md).
 3. **Draft** - use the default template in [ADR-TEMPLATE.md](references/ADR-TEMPLATE.md). Add sections from [ADR-EXPANDED-SECTIONS.md](references/ADR-EXPANDED-SECTIONS.md) only when needed.
-4. **Number** - next `NNNN` in that directory ([ADR-POLICY.md](references/ADR-POLICY.md)).
+4. **Number** - next `NNNN` in that directory, counting the index's **Removed** rows so no number is reused ([ADR-POLICY.md](references/ADR-POLICY.md)).
 5. **Set `Captured via`** - `architecture-decision-records` unless a satellite skill initiated the offer (use that skill's slug).
 6. **Approve** - show the draft; **only write after explicit approval**.
 7. **Write** - `docs/adr/NNNN-slug.md` (or context path).
 8. **Index** - append a row to that directory's `README.md` per [ADR-INDEX.md](references/ADR-INDEX.md).
+9. **Replace, don't supersede** - if this ADR replaces an older one, the old approach is in its Considered Options; delete the old ADR and move its index row to **Removed** with a one-line reason, in the same approved change ([ADR-POLICY.md](references/ADR-POLICY.md) - When a decision changes).
 
 If the user declines, discard the draft without writing files.
 
 ## Reading existing ADRs
 
 1. If no `docs/adr/`, say no ADRs found and offer to start.
-2. Read **`docs/adr/README.md`** first (index-first).
+2. Read **`docs/adr/README.md`** first (index-first), including its **Removed** table.
 3. Open matching ADR files; summarize rationale (context, decision, why).
 4. If no match, say so and offer to record one.
 
@@ -61,9 +62,9 @@ If the user declines, discard the draft without writing files.
 
 | File | When to load |
 |------|----------------|
-| [references/ADR-POLICY.md](references/ADR-POLICY.md) | When to record, manual vs offer, paths, numbering, lifecycle, `Captured via` |
+| [references/ADR-POLICY.md](references/ADR-POLICY.md) | When to record, manual vs offer, paths, numbering, when a decision changes, `Captured via` |
 | [references/ADR-TEMPLATE.md](references/ADR-TEMPLATE.md) | Drafting the default ADR |
-| [references/ADR-EXPANDED-SECTIONS.md](references/ADR-EXPANDED-SECTIONS.md) | Status, Deciders, Considered Options, Consequences, Risks, Supersedes |
+| [references/ADR-EXPANDED-SECTIONS.md](references/ADR-EXPANDED-SECTIONS.md) | Deciders, Considered Options, Consequences, Risks |
 | [references/ADR-INDEX.md](references/ADR-INDEX.md) | `README.md` table format and append rules |
 
 ## Satellite skills

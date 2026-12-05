@@ -15,7 +15,7 @@ The **glossary** is `GLOSSARY.md`; a multi-context repo indexes its glossaries i
 - Create under the new name only when neither exists. A new map or per-context glossary takes the name the repo already uses.
 - Keep a legacy name in place. Rename (`git mv`, then repoint the map's links) only when the user asks.
 
-Default: one glossary + `docs/adr/` at the repo root. Create lazily - only when you have something to write. First resolved term creates the glossary; first ADR creates `docs/adr/`.
+Default: most repos are a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense - one glossary + `docs/adr/` at the repo root. Create lazily - only when you have something to write. First resolved term creates the glossary; first ADR creates `docs/adr/`.
 
 If a map exists, follow it (per-context glossary and `docs/adr/`). Creating or promoting a map is in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md) (Single vs multi-context) - load that section when the first write is in a monorepo package, or a term belongs to a second bounded context. Presence of a map is the layout.
 

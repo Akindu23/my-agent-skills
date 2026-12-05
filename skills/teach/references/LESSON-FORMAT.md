@@ -83,7 +83,7 @@ CSS approach is open: plain CSS, a CDN utility framework, or embedded styles are
 - Litter lessons with citations - link only to entries in `RESOURCES.md` (Exa-verified when added). Do not link to URLs not yet listed there.
 - Recommend a **primary source** from `RESOURCES.md` for the user to read or watch after the lesson.
 - Link to sibling lessons and `reference/*.html` files via HTML anchors when relevant.
-- For quizzes, make each answer option the same number of words (and characters, if possible). Do not clue answers through formatting.
+- For quizzes, make each answer option the same number of words (and characters, if possible). Vary which position holds the correct answer across questions. Do not clue answers through formatting or order.
 - Include a reminder to ask follow-up questions to the agent when something is unclear.
 
 ## Reference Sheets

@@ -54,6 +54,7 @@ Then walk the codebase using the **Task** tool:
 
 - Probe Task/Agent enums; route per [`../council/references/task-workflow.md`](../council/references/task-workflow.md). Portable role **`explore`**, read-only.
 - Launch **multiple Task/Agent calls in one message** when partitions are independent (dirs, concerns, packages).
+- Start each with a fresh context window, not a fork.
 
 Don't follow rigid heuristics - explore organically and note where you experience friction:
 
@@ -77,9 +78,9 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
 
 ### 3. Grilling loop
 
-Once the user picks a candidate, run the `/grilling` skill to walk the design tree with them - constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+Once the user picks a candidate, run the `/grilling` and `/domain-modeling` skills together. Walk the design tree with them - constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
-Side effects happen inline as decisions crystallize - run the `/domain-modeling` skill to keep the domain model current as you go:
+Side effects happen inline as decisions crystallize:
 
 - **Naming a deepened module after a concept not in the glossary?** Add the term to the glossary. Create `GLOSSARY.md` lazily if neither name exists.
 - **Sharpening a fuzzy term during the conversation?** Update the glossary right there.

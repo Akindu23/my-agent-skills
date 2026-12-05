@@ -5,11 +5,11 @@ description: Grill. Use when stress-testing a plan or design with a relentless f
 
 Interview the user relentlessly until the **frontier** is empty. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled - the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled - the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Word each question so "yes" accepts your recommended answer. Then wait for the user's answers before the next round.
 
 Each round the user answers reshapes the tree - settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a **Task** subagent to find it - don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report - ask the rest of the frontier now. The _decisions_ are the user's - put each to them and wait.
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a **Task** subagent with a fresh context window (not a fork) to find it - don't ask the user for anything you could look up yourself. The _decisions_ are the user's - put each to them and wait.
 
 Probe Task/Agent enums; route per [task-workflow.md](../council/references/task-workflow.md).
 
@@ -51,4 +51,4 @@ If neither structured MCQ tool is present, ask the whole frontier (discrete and 
 ➡️ <your recommended answer>
 ```
 
-If a question can be answered by exploring the codebase, explore the codebase instead (via Task when it shouldn't block the rest of the frontier).
+If a question can be answered by exploring the codebase, explore the codebase instead.

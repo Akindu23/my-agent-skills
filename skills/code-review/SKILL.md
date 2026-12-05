@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 Post-change **code review**. Report only through step 8. Edits only on an accepted Run `/remove-slop` (step 9), an accepted coding-standards nomination (step 8), or step 7's report files and work-item status line.
 
+Start every Task/Agent with a fresh context window, not a fork: each gets only what its prompt hands it.
+
 Probe Task/Agent enums; route per [`../council/references/task-workflow.md`](../council/references/task-workflow.md), with these overrides:
 
 | Role | Model |

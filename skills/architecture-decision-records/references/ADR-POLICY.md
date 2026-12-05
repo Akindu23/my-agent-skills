@@ -39,17 +39,8 @@ Create directories **lazily** on first ADR, with user consent for scaffolding.
 ## Numbering
 
 - Files: `NNNN-slug.md` (four-digit zero-padded, e.g. `0007-rest-over-graphql.md`)
-- Scan the target `docs/adr/` directory for the highest existing number and increment by one
+- Take the highest number among the target directory's ADR files and both index tables (main and **Removed**), and increment by one. Never reuse a deleted ADR's number
 - Number per directory (system ADRs and context ADRs have independent sequences)
-
-## Lifecycle states
-
-`proposed` → `accepted` → `deprecated` | `superseded by ADR-NNNN`
-
-- **proposed** - under discussion, not committed
-- **accepted** - in effect
-- **deprecated** - no longer relevant
-- **superseded** - replaced; always link the successor ADR
 
 ## Approval before write
 
@@ -74,7 +65,6 @@ In the ADR file, use YAML frontmatter when present:
 
 ```yaml
 ---
-status: accepted
 date: YYYY-MM-DD
 captured-via: architecture-decision-records
 ---
@@ -82,7 +72,12 @@ captured-via: architecture-decision-records
 
 If the project uses no frontmatter, add a single line under the title: `Captured via: architecture-decision-records`.
 
-## Immutability and supersession
+## When a decision changes
 
-- Do not silently rewrite accepted ADRs; supersede with a new numbered ADR
-- Link both directions when superseding (`Supersedes` / `Superseded by`)
+The code says _what_ the app does, and stays the source of truth for it. An ADR adds _why_. ADRs carry no status: every ADR on disk is in effect.
+
+When the code moves on from an ADR, write a new ADR for the new decision, list the old approach in its **Considered Options** ("we did this, and dropped it, because..."), and delete the old ADR. Also delete any ADR you find that fails the three criteria above.
+
+Every deletion moves the ADR's index row to the **Removed** table with a one-line reason ([ADR-INDEX.md](ADR-INDEX.md)). Do not rely on git history: `docs/adr/` may not be tracked, and the index is what readers check.
+
+Deleting an ADR follows the same rule as writing one: only after explicit user approval.
