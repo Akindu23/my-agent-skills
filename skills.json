@@ -7,11 +7,11 @@
     "skills/architecture-decision-records",
     "skills/best-practices-research",
     "skills/break-ui",
-    "skills/code-review",
     "skills/codebase-design",
     "skills/codebase-onboarding",
     "skills/commit-msg",
     "skills/council",
+    "skills/council-code-review",
     "skills/deep-research",
     "skills/diagnosing-bugs",
     "skills/document",
@@ -50,7 +50,7 @@
   "dependsOn": {
     "afk": [
       "implement",
-      "code-review",
+      "council-code-review",
       "commit-msg",
       "council"
     ],
@@ -60,7 +60,7 @@
     "break-ui": [
       "prototype"
     ],
-    "code-review": [
+    "council-code-review": [
       "yagni",
       "best-practices-research",
       "remove-slop"
@@ -101,7 +101,7 @@
       "karpathy-guidelines",
       "yagni",
       "tdd",
-      "code-review",
+      "council-code-review",
       "commit-msg"
     ],
     "implement-plan": [

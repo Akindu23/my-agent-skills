@@ -1,6 +1,6 @@
 # Coding standards
 
-Reviewer-owned. `/code-review` applies every rule under **Rules**. Implementers skip this file.
+Reviewer-owned. `/council-code-review` applies every rule under **Rules**. Implementers skip this file.
 
 A line belongs in **Rules** when it is a convention of this repository that should bind future diffs. Prefer a one-line rule; point at a doc under `docs/` when the rule needs examples.
 

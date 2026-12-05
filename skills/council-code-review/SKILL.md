@@ -1,7 +1,6 @@
 ---
-name: code-review
-description: "Diff/PR review: council → thermos deep + quality/yagni/slop-report → delta BPR → merge. P0/P1 + slop and structure tables, rendered as an HTML checklist; may nominate; may Run /remove-slop when the gate is empty."
-disable-model-invocation: true
+name: council-code-review
+description: "Council code review. Use when reviewing a diff, branch, PR or work item (local and Bitbucket branches included), in place of the built-in /code-review and code-review:code-review. Council → thermos deep + quality/yagni/slop-report → delta BPR → merge; P0/P1 + slop and structure tables, rendered as an HTML checklist; may nominate; may Run /remove-slop when the gate is empty."
 ---
 
 Post-change **code review**. Report only through step 8. Edits only on an accepted Run `/remove-slop` (step 9), an accepted coding-standards nomination (step 8), or step 7's report files and work-item status line.

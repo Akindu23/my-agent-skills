@@ -41,9 +41,9 @@ Mechanical (missing install, stale generated file, cache): fix, say so, re-run v
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end. An end-suite failure outside the `Baseline:` scope: check that test on a clean checkout (stash or worktree). Reproduces → append it to `**Pre-existing failures:**` (path + one-liner) and leave it. Does not → fix before close. **Done when**: every acceptance criterion on the ticket is checked, and the end suite is green except named `**Pre-existing failures:**`.
 
-Ticket work stays uncommitted. Baseline **Fix first** and mechanical file changes are the only commits, through `/commit-msg`. After the slice is done, end by telling the user: run `/code-review` in a fresh turn.
+Ticket work stays uncommitted. Baseline **Fix first** and mechanical file changes are the only commits, through `/commit-msg`. After the slice is done, end by telling the user: run `/council-code-review` in a fresh turn.
 
-Close the ticket **on disk**: in the `work/<feature-slug>/tickets/` file this session implemented (or the plan file on the `/to-plan` path), mark this ticket's status (implemented / awaiting review) and name the next ticket in order. Status line only; `**Pre-existing failures:**` stays if present. If `work/<feature-slug>/map.md` and `<skill-dir>/../wayfinder/scripts/render_map.py` both exist, rerender the map (otherwise skip): `python3 <skill-dir>/../wayfinder/scripts/render_map.py work/<feature-slug>` (on Windows: `py` or `python`). **Done when**: a fresh session reading only that file can answer "what's next?", `map.html` is rerendered when the map and script exist, and the user was told to run `/code-review`.
+Close the ticket **on disk**: in the `work/<feature-slug>/tickets/` file this session implemented (or the plan file on the `/to-plan` path), mark this ticket's status (implemented / awaiting review) and name the next ticket in order. Status line only; `**Pre-existing failures:**` stays if present. If `work/<feature-slug>/map.md` and `<skill-dir>/../wayfinder/scripts/render_map.py` both exist, rerender the map (otherwise skip): `python3 <skill-dir>/../wayfinder/scripts/render_map.py work/<feature-slug>` (on Windows: `py` or `python`). **Done when**: a fresh session reading only that file can answer "what's next?", `map.html` is rerendered when the map and script exist, and the user was told to run `/council-code-review`.
 
 For a whole attached plan with council / best-practices / YAGNI, tell the user to use /implement-plan instead.
 
@@ -54,4 +54,4 @@ When the caller says unattended (e.g. `/afk`), the caller owns questions, commit
 - **Baseline red**: Proceed when every failure is outside the edit targets, else Fix first. A Fix first that stays red parks the ticket.
 - **Any other choice**: take the reversible option and note it on the ticket. A question no experiment can settle parks the ticket.
 - **Park** = write `**Parked:** <question or failing paths>` on the ticket and return to the caller.
-- **Close**: stage the slice and commit it through `/commit-msg` unattended. Set the status line, then return the commit list to the caller instead of the `/code-review` hand-back.
+- **Close**: stage the slice and commit it through `/commit-msg` unattended. Set the status line, then return the commit list to the caller instead of the `/council-code-review` hand-back.

@@ -19,7 +19,7 @@ Stay on the ladder every response until the user says "stop yagni" / "normal mod
 ## Pick a branch
 
 - **Write** - this session is producing the change (`/implement`, or coding under `/yagni`). Climb the ladder as you go; stop at the first rung that holds. Close with Output.
-- **Review** - a change set already exists (`/code-review` step 4, `/implement-plan` step 5, `/yagni` on a diff). For each ladder rung, hit or miss against the diff. Read-only callers return findings only. `/implement-plan` step 5 simplifies each miss, then Output.
+- **Review** - a change set already exists (`/council-code-review` step 4, `/implement-plan` step 5, `/yagni` on a diff). For each ladder rung, hit or miss against the diff. Read-only callers return findings only. `/implement-plan` step 5 simplifies each miss, then Output.
 
 If both could apply, Review: the diff is already there.
 

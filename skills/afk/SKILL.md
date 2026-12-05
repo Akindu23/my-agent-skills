@@ -1,12 +1,12 @@
 ---
 name: afk
-description: "Unattended run of approved tickets: frontier waves of parallel /implement worktrees merged to an integration branch, then /code-review until clean."
+description: "Unattended run of approved tickets: frontier waves of parallel /implement worktrees merged to an integration branch, then /council-code-review until clean."
 disable-model-invocation: true
 ---
 
 Run the approved tickets of one `work/<feature-slug>/` **unattended**: once step 1 is done, no questions reach the user until the report. Subagents get **context pointers** (absolute paths to the ticket, spec, worktree, and skill files), never copies.
 
-**Exit condition**: every ticket is merged or parked, the integration branch verifies green (except named `**Pre-existing failures:**`), and the last `/code-review` has zero P0/P1 or each remaining one is parked after a failed fix. Never relax it to finish.
+**Exit condition**: every ticket is merged or parked, the integration branch verifies green (except named `**Pre-existing failures:**`), and the last `/council-code-review` has zero P0/P1 or each remaining one is parked after a failed fix. Never relax it to finish.
 
 **Surface only** irreversible actions (push, merge to `main`, deleting unmerged work) and calls no experiment can settle. Everything else is yours to fix: a flaky test, a broken verifier, a merge conflict. A ticket that hits a real question is **parked** (see `../implement/SKILL.md` **Unattended**): its dependents wait, and the run continues on the rest of the graph.
 
@@ -40,7 +40,7 @@ The **frontier** is every open ticket whose blockers are all merged. A **wave** 
 
 ## 3. Review
 
-Read [`../code-review/SKILL.md`](../code-review/SKILL.md) and run it here, unattended (it fans out its own subagents; running it in this session keeps nesting one level shallower). Scope `main...afk/<feature-slug>`; work items are the merged tickets. Commit its `/remove-slop` edits.
+Read [`../council-code-review/SKILL.md`](../council-code-review/SKILL.md) and run it here, unattended (it fans out its own subagents; running it in this session keeps nesting one level shallower). Scope `main...afk/<feature-slug>`; work items are the merged tickets. Commit its `/remove-slop` edits.
 
 Any P0/P1 → one fixer Task with those Findings rows; it commits; review again. A round that leaves the same finding → one fresh fixer naming the failed attempt. Still there → park the finding.
 

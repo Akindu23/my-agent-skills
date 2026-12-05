@@ -280,7 +280,7 @@ function model(raw) {
   else if (path === 'plan') {
     const s = doc.status.toLowerCase();
     h.title = 'Plan'; h.state = /reviewed:\s*\d+\s+findings?/.test(s) ? 'review' : /(?<!not )\b(done|reviewed)\b/.test(s) ? 'done' : /implemented|awaiting/.test(s) ? 'review' : 'ready';
-    h.cmd = h.state === 'ready' ? `/implement-plan ${base}/plan.md` : h.state === 'review' ? `/code-review ${base}/plan.md` : null;
+    h.cmd = h.state === 'ready' ? `/implement-plan ${base}/plan.md` : h.state === 'review' ? `/council-code-review ${base}/plan.md` : null;
   } else { h.title = 'Spec or plan'; h.state = decideDone ? 'ready' : 'blocked'; h.cmd = decideDone ? `/to-spec ${base}/map.md` : null; h.alt = decideDone ? `/to-plan ${base}/map.md` : null; }
   h.open = decideDone ? [] : dec.filter(d => d.state !== 'done').map(d => d.key);
   // the gate hangs off the end of every decision chain; standalone decisions stay in their own grid,
@@ -315,7 +315,7 @@ function phases() {
 function cmdOf(n) {
   if (!n || n.state === 'done' && n.kind !== 'handoff' || n.problems?.length) return null;
   if (n.kind === 'decision') return `/wayfinder ${D.base}/map.md ${n.file}`;
-  if (n.kind === 'ticket') return n.state === 'review' ? `/code-review ${D.base}/${n.file}` : `/implement ${D.base}/${n.file}`;
+  if (n.kind === 'ticket') return n.state === 'review' ? `/council-code-review ${D.base}/${n.file}` : `/implement ${D.base}/${n.file}`;
   return n.cmd;
 }
 const wrapCmd = c => esc(c).replace(/\//g, '/<wbr>').replace(/-/g, '-<wbr>');
