@@ -3,7 +3,6 @@
   "name": "my-agent-skills",
   "version": "8.0.0",
   "skills": [
-    "skills/afk",
     "skills/architecture-decision-records",
     "skills/best-practices-research",
     "skills/break-ui",
@@ -46,12 +45,6 @@
     "skills/yagni"
   ],
   "dependsOn": {
-    "afk": [
-      "implement",
-      "council-code-review",
-      "commit-msg",
-      "council"
-    ],
     "best-practices-research": [
       "council"
     ],

@@ -49,7 +49,7 @@ Free-form answers stay in plain chat.
 
 One question; each option's label is the one-liner itself.
 
-**Unattended** (the caller says so, e.g. `/afk`): take the first option and skip the question. The caller staged the change.
+**Unattended** (the caller says so): take the first option and skip the question. The caller staged the change.
 
 **Done when**: the user has chosen one line (including a line they typed), or, unattended, the first option is taken.
 

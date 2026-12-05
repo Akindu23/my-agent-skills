@@ -49,7 +49,7 @@ For a whole attached plan with council / best-practices / YAGNI, tell the user t
 
 ## Unattended
 
-When the caller says unattended (e.g. `/afk`), the caller owns questions, commits, and review. These replace the matching lines above:
+When the caller says unattended, the caller owns questions, commits, and review. These replace the matching lines above:
 
 - **Baseline red**: Proceed when every failure is outside the edit targets, else Fix first. A Fix first that stays red parks the ticket.
 - **Any other choice**: take the reversible option and note it on the ticket. A question no experiment can settle parks the ticket.

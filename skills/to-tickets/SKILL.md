@@ -102,6 +102,6 @@ Avoid specific file paths or code snippets - they go stale fast. Exception: if a
 
 Publish the approved tickets. If `work/<feature-slug>/map.md` and `<skill-dir>/../wayfinder/scripts/render_map.py` both exist, rerender the map (otherwise skip): `python3 <skill-dir>/../wayfinder/scripts/render_map.py work/<feature-slug>` (on Windows: `py` or `python`). Then stop - do not start implementation.
 
-Work the frontier **one ticket at a time** with `/implement`, clearing context between tickets. To run the whole frontier unattended, the user runs `/afk` instead. Do not run `/implement-plan` per ticket (that skill is for `/to-plan` / attached plans). Escalate to `/implement-plan` only if a ticket is still full of unknowns - treat that as a process smell.
+Work the frontier **one ticket at a time** with `/implement`, clearing context between tickets. Do not run `/implement-plan` per ticket (that skill is for `/to-plan` / attached plans). Escalate to `/implement-plan` only if a ticket is still full of unknowns - treat that as a process smell.
 
 **Done when**: one `work/<feature-slug>/tickets/<NN>-<slug>.md` per approved ticket exists, numbered from `01` in dependency order, each with What to build, Blocked by, and at least one checkable acceptance criterion; `map.html` is rerendered when the map and script exist; this session has stopped without `/implement`.
