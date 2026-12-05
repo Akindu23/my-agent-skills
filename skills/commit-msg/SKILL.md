@@ -1,11 +1,13 @@
 ---
 name: commit-msg
-description: Commit message. Use when committing staged changes with a one-liner in this repo's style, or when another skill needs a commit.
+description: Commit message. Use when committing staged changes with a one-liner in this repo's style, when the user says commit and push, or when another skill needs a commit.
 ---
 
 # Commit message
 
 Stage is the source of truth. History supplies *style*. The subject you pick is the commit, **without the attributions**.
+
+The commit stays local. Push only when the user asks for it (`/commit-msg push`, or "commit and push"). Never push when unattended, even if `push` is passed.
 
 ## 1. Gather
 
@@ -64,6 +66,23 @@ EOF
 git status
 ```
 
-No amend, no hook skip, no push, no `git config` edits.
+No amend, no hook skip, no `git config` edits. No push in this step.
 
 **Done when**: `git status` shows the staged files in that commit, HEAD is exactly the chosen one-liner, and `git log -1` has no attributions.
+
+## 5. Push (only when asked)
+
+Skip this step unless the user asked to push. Always skip it when unattended.
+
+```bash
+git rev-parse --abbrev-ref --symbolic-full-name @{u}
+```
+
+- Upstream exists → `git push`.
+- No upstream → `git push -u origin HEAD`.
+
+Then `git status`.
+
+No force push, no `--no-verify`. If the push is rejected (remote ahead, pre-push hook), stop and report the error. Do not pull, rebase, or retry. The local commit stays as it is.
+
+**Done when**: `git status` shows the branch up to date with its upstream, or you have reported the rejection to the user.
