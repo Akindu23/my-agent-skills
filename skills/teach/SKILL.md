@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Multi-session tutoring with a grounded learning workspace under docs/learning/.
+description: Multi-session tutoring with a diagnostic, skill map, HTML lessons, and Socratic practice in a grounded workspace under docs/learning/.
 disable-model-invocation: true
 ---
 
@@ -15,6 +15,7 @@ Use a per-topic workspace under `docs/learning/<topic-slug>/`. Pick a short, low
 ```text
 docs/learning/<topic-slug>/
   MISSION.md
+  SKILL-MAP.md
   GLOSSARY.md
   RESOURCES.md
   NOTES.md
@@ -47,20 +48,32 @@ Read [MISSION-FORMAT.md](references/MISSION-FORMAT.md). If the user is unclear a
 
 **Done when**: `MISSION.md` exists and this session's next lesson can be judged against it; any mission change is user-confirmed and recorded.
 
-## 2. Resources
+## 2. Diagnose
+
+Read [SKILL-MAP-FORMAT.md](references/SKILL-MAP-FORMAT.md). If `SKILL-MAP.md` does not exist, run its diagnostic before any lesson.
+
+**Done when**: `SKILL-MAP.md` exists with every subskill placed from the user's answers, and the user has seen the map and agreed where to start.
+
+## 3. Resources
 
 Read [RESOURCES-FORMAT.md](references/RESOURCES-FORMAT.md) and follow its Exa discover-then-verify workflow before populating `RESOURCES.md`, finding communities, or grounding factual claims in lessons. Lesson and reference-sheet links may only cite URLs already listed in `RESOURCES.md`; add new sources via that workflow before first use.
 
 **Done when**: every URL this session will cite is in `RESOURCES.md`.
 
-## 3. Lesson
+## 4. Lesson
 
-Read [LESSON-FORMAT.md](references/LESSON-FORMAT.md) (pedagogy, assets, reference sheets, preview) and [LEARNING-RECORD-FORMAT.md](references/LEARNING-RECORD-FORMAT.md). Scope this lesson from `learning-records/` plus `MISSION.md`, or the exact thing the user named.
+Read [LESSON-FORMAT.md](references/LESSON-FORMAT.md) (pedagogy, assets, reference sheets, preview) and [LEARNING-RECORD-FORMAT.md](references/LEARNING-RECORD-FORMAT.md). Scope this lesson from `SKILL-MAP.md`, `learning-records/`, and `MISSION.md`, or the exact thing the user named.
 
 **Done when**: every lesson written this session is tied to the mission and the user's zone of proximal development, cites only `RESOURCES.md` URLs, and is opened for the user if possible.
 
-## 4. Glossary
+## 5. Practice
 
-Read [GLOSSARY-FORMAT.md](references/GLOSSARY-FORMAT.md). Add a term only when the user understands it.
+Read [SOCRATIC-LOOP.md](references/SOCRATIC-LOOP.md). Open a returning session with its spaced review, and follow each lesson with the question loop on that lesson's subskill.
+
+**Done when**: every subskill taught or reviewed this session was checked through the loop, every level change is in `SKILL-MAP.md` with its evidence, and, once every subskill reaches the target, the final assessment has run.
+
+## 6. Glossary
+
+Read [GLOSSARY-FORMAT.md](references/GLOSSARY-FORMAT.md). Add a term only when the user understands it, by the bar in [SKILL-MAP-FORMAT.md](references/SKILL-MAP-FORMAT.md#changing-a-level).
 
 **Done when**: every term this session established as understood is in `GLOSSARY.md`.

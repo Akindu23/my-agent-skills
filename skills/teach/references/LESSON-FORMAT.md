@@ -113,6 +113,7 @@ Each lesson, the user should always feel as if they are being challenged "just e
 
 The user may specify an exact thing they want to learn. If they don't, figure out their zone of proximal development by:
 
+- Reading their `SKILL-MAP.md`: the lowest subskill on the mission's critical path is the default next lesson
 - Reading their `learning-records/`
 - Reading their `MISSION.md`
 - Teaching the most relevant thing that fits their current understanding
@@ -131,6 +132,6 @@ If knowledge is all about acquisition, skills are about durability and flexibili
 
 - Interactive lessons with quizzes and light in-browser tasks
 - Lessons that guide the user through real-world steps (for instance, yoga poses)
-- In-agent scenario quizzes when HTML isn't warranted
+- In-agent practice through the question loop in [SOCRATIC-LOOP.md](SOCRATIC-LOOP.md), after a lesson or when HTML isn't warranted
 
 Each approach should use a **feedback loop** - feedback as tight as possible, immediately and ideally automatically.

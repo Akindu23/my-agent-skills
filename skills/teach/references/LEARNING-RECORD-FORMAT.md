@@ -30,7 +30,7 @@ Scan `docs/learning/<topic-slug>/learning-records/` for the highest existing num
 
 Write one when any of these is true:
 
-1. **The user demonstrated genuine understanding of something non-trivial** - not just exposure, but evidence they can use the concept correctly. This sets a new floor for what to teach next.
+1. **A subskill level changed** - raised to 4 or 5, or lowered, by the bar in [SKILL-MAP-FORMAT.md](SKILL-MAP-FORMAT.md#changing-a-level). Coverage alone is not evidence. Link the record from the map's Evidence column.
 2. **The user disclosed prior knowledge** - "I already know X." Record it so future sessions don't re-teach it. Also record the _depth_ claimed.
 3. **A misconception was corrected** - the user previously believed something wrong and now sees why. These are high-value: they predict future stumbling blocks for related topics.
 4. **The mission shifted in response to learning** - the user discovered they cared about something different than they thought. Cross-link to `../MISSION.md` and update it.
